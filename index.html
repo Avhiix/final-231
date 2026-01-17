@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Enlightenment Abhishek | Secure Payments</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="description" content="Enlightenment Abhishek – Osho ebooks, meditation programs, broadcast group and ashram registration.">
+<meta name="keywords" content="Osho ebooks, meditation, ashram visit, online meditation">
+<meta name="author" content="Enlightenment Abhishek">
+
+<style>
+:root{
+  --primary:#1c1c1c;
+  --accent:#27ae60;
+  --bg:#f4f6f8;
+  --card:#ffffff;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  font-family:"Segoe UI", Arial, sans-serif;
+  background:var(--bg);
+  color:#333;
+}
+header{
+  background:var(--primary);
+  color:#fff;
+  padding:30px 15px;
+  text-align:center;
+}
+header h1{margin:0;font-size:26px;}
+header p{margin-top:8px;font-size:14px;opacity:.9;}
+.container{
+  max-width:560px;
+  margin:25px auto;
+  padding:15px;
+}
+.product{
+  background:var(--card);
+  border-radius:14px;
+  padding:22px;
+  margin-bottom:20px;
+  box-shadow:0 10px 28px rgba(0,0,0,0.08);
+}
+.product h3{margin:0;font-size:18px;}
+.product p{font-size:14px;color:#666;margin:8px 0;}
+.price{font-size:22px;font-weight:bold;color:var(--accent);}
+button{
+  width:100%;
+  padding:14px;
+  margin-top:12px;
+  font-size:15px;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+}
+.buy{background:var(--primary);color:#fff;}
+.submit{background:var(--accent);color:#fff;}
+input{
+  width:100%;
+  padding:12px;
+  margin-top:10px;
+  border-radius:8px;
+  border:1px solid #ccc;
+}
+.qr-box,.form-box{
+  display:none;
+  background:#fff;
+  border-radius:14px;
+  padding:22px;
+  margin-top:22px;
+  box-shadow:0 10px 28px rgba(0,0,0,0.08);
+  text-align:center;
+}
+.note{font-size:13px;color:#555;margin-top:8px;}
+.contact-box{
+  background:#fff;
+  border-radius:14px;
+  padding:22px;
+  margin-top:22px;
+  box-shadow:0 10px 28px rgba(0,0,0,0.08);
+}
+.contact-item{margin:12px 0;font-size:14px;}
+footer{
+  text-align:center;
+  font-size:12px;
+  color:#777;
+  padding:25px 10px;
+}
+footer a{color:#27ae60;text-decoration:none;}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Enlightenment Abhishek</h1>
+  <p>Awareness • Meditation • Inner Transformation</p>
+</header>
+
+<div class="container">
+
+  <!-- PRODUCT 1 -->
+  <div class="product">
+    <h3>📘 Osho Ebooks & Audio Discourses</h3>
+    <p>Complete collection of Osho ebooks & selected audio.</p>
+    <div class="price">₹240</div>
+    <button class="buy" onclick="payUPI('Osho Ebooks & Audio',240)">Buy Now</button>
+  </div>
+
+  <!-- PRODUCT 2 -->
+  <div class="product">
+    <h3>🧘 Online Meditation Program</h3>
+    <p>Guided meditation sessions for awareness & silence.</p>
+    <div class="price">₹599</div>
+    <button class="buy" onclick="payUPI('Online Meditation Program',599)">Join Program</button>
+  </div>
+
+  <!-- PRODUCT 3 -->
+  <div class="product">
+    <h3>📡 Osho Broadcast Group</h3>
+    <p>Lifetime access to meditation broadcasts.</p>
+    <div class="price">₹499</div>
+    <button class="buy" onclick="payUPI('Osho Broadcast Group',499)">Get Access</button>
+  </div>
+
+  <!-- PRODUCT 4 -->
+  <div class="product">
+    <h3>🏡 Ashram Visit & Joining</h3>
+    <p>Register for ashram visit and joining process.</p>
+    <div class="price">₹1200</div>
+    <button class="buy" onclick="showForm()">Register Now</button>
+  </div>
+
+  <!-- PAYMENT BOX -->
+  <div class="qr-box" id="paymentBox">
+    <h3>Pay via UPI</h3>
+    <p id="payText"></p>
+    <button class="submit" onclick="openUPI()">Pay Now (UPI App)</button>
+    <div class="note">UPI app open hote hi payment complete karein.</div>
+  </div>
+
+  <!-- ASHRAM FORM -->
+  <div class="form-box" id="formBox">
+    <h3>Ashram Registration Form</h3>
+    <input id="name" placeholder="Full Name">
+    <input id="mobile" placeholder="Mobile Number">
+    <input id="location" placeholder="City / Location">
+    <button class="submit" onclick="submitAshram()">Submit & Pay ₹1200</button>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="contact-box">
+    <h3>📞 Contact</h3>
+    <div class="contact-item"><strong>WhatsApp:</strong> +91 7805908660</div>
+  </div>
+
+</div>
+
+<footer>
+  © 2026 Enlightenment Abhishek • All Rights Reserved
+</footer>
+
+<script>
+const upiId = "BHARATPE09906466184@yesbankltd";
+let currentProduct = "";
+let currentAmount = 0;
+
+function payUPI(name, amount){
+  currentProduct = name;
+  currentAmount = amount;
+  document.getElementById("payText").innerText =
+    `Product: ${name} | Amount: ₹${amount}`;
+  document.getElementById("paymentBox").style.display = "block";
+  document.getElementById("formBox").style.display = "none";
+  window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"});
+}
+
+function openUPI(){
+  const upiLink =
+    `upi://pay?pa=${upiId}&pn=Enlightenment%20Abhishek&am=${currentAmount}&cu=INR&tn=${encodeURIComponent(currentProduct)}`;
+  window.location.href = upiLink;
+}
+
+function showForm(){
+  document.getElementById("formBox").style.display = "block";
+  document.getElementById("paymentBox").style.display = "none";
+  window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"});
+}
+
+function submitAshram(){
+  const nameVal = document.getElementById("name").value.trim();
+  const mobileVal = document.getElementById("mobile").value.trim();
+  const locationVal = document.getElementById("location").value.trim();
+
+  if(nameVal === "" || mobileVal === "" || locationVal === ""){
+    alert("Please fill all details");
+    return;
+  }
+
+  currentProduct = "Ashram Visit & Joining Registration";
+  currentAmount = 1200;
+  openUPI();
+}
+</script>
+
+</body>
+</html>
+<!-- ===== DIRECT WHATSAPP & UPI OPTIONS ===== -->
+<div style="
+max-width:560px;
+margin:30px auto;
+background:#ffffff;
+padding:22px;
+border-radius:14px;
+box-shadow:0 10px 28px rgba(0,0,0,0.08);
+text-align:center;
+">
+
+  <h3 style="margin-top:0;">📲 Payment Confirmation & Support</h3>
+
+  <!-- WHATSAPP DIRECT CHAT -->
+  <a href="https://wa.me/917805908660" target="_blank"
+     style="
+     display:block;
+     margin:15px 0;
+     padding:14px;
+     background:#25D366;
+     color:#fff;
+     font-size:16px;
+     font-weight:600;
+     border-radius:10px;
+     text-decoration:none;">
+     📩 Send Payment Screenshot on WhatsApp
+  </a>
+
+  <!-- UPI INFO -->
+  <div style="
+  margin-top:20px;
+  padding:16px;
+  background:#f4f6f8;
+  border-radius:10px;
+  font-size:14px;
+  color:#333;">
+    
+    <strong>💳 Pay via UPI Apps</strong><br><br>
+
+    Google Pay • PhonePe • Paytm<br>
+    <strong>UPI Number:</strong><br>
+    <span style="font-size:16px;font-weight:700;color:#27ae60;">
+      7805908660
+    </span>
+
+    <div style="margin-top:10px;font-size:13px;color:#555;">
+      Payment karne ke baad screenshot WhatsApp par bheje.
+    </div>
+  </div>
+
+</div>
+<!-- ===== END ===== -->
